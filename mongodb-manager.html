@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Manager Desktop — Fahim Rafi</title>
+  <meta name="description"
+    content="MongoDB Manager Desktop: A standalone Windows desktop administration client for MongoDB built with Electron, React, TypeScript, Tailwind CSS, TanStack Table, Zod, and the official MongoDB Node.js driver." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="bg-animated" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <div class="nav-wrapper">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-signature" aria-label="Fahim Rafi Home">
+        <img src="logo.png" alt="Fahim Rafi" class="brand-logo-img" />
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="about.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            About
+          </a>
+        </li>
+        <li>
+          <a href="experience.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            </svg>
+            Experience
+          </a>
+        </li>
+        <li>
+          <a href="skills.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+            Skills
+          </a>
+        </li>
+        <li>
+          <a href="projects.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="contact.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            Contact
+          </a>
+        </li>
+        <li class="dropdown" id="moreDropdown">
+          <button type="button" class="nav-link" id="moreToggle">
+            More
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="index.html" class="dropdown-item">Home</a>
+            <a href="https://github.com/Fahim-rafi24" target="_blank" rel="noopener noreferrer"
+              class="dropdown-item">GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/kazi-rafi-84892027b/" target="_blank" rel="noopener noreferrer"
+              class="dropdown-item">LinkedIn Profile</a>
+            <a href="https://www.facebook.com/kazi.rafi.773" target="_blank" rel="noopener noreferrer"
+              class="dropdown-item">Facebook</a>
+            <a href="mailto:kazirafibd@gmail.com" class="dropdown-item">Email Me</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div class="page-breadcrumb reveal reveal-left">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="projects.html">Projects</a>
+          <span>/</span>
+          <span>MongoDB Manager Desktop</span>
+        </div>
+        <h1 class="hero-title typing-title" aria-label="MongoDB Manager Desktop">
+          <span id="heroTyping" data-text="MongoDB Manager Desktop">MongoDB Manager Desktop</span><span
+            class="typing-cursor" aria-hidden="true"></span>
+        </h1>
+
+        <p class="page-subtitle reveal reveal-left delay-2">
+          A standalone Windows desktop administration client for MongoDB — built with Electron,
+          React, TypeScript, Tailwind CSS, TanStack Table, Zod, and the official MongoDB Node.js driver.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <!-- Overview & Release Card -->
+        <article class="exp-card reveal reveal-up" style="margin-bottom: 1.75rem;">
+          <div class="exp-header">
+            <div class="exp-company-row">
+              <div class="exp-logo" style="background: linear-gradient(135deg, #16a34a, #0ea5e9);">MDB</div>
+              <div>
+                <h2 class="exp-role">Standalone Desktop Application</h2>
+                <div class="exp-company">Windows 10 / 11 (64-bit) · MIT License · v1.0.0</div>
+              </div>
+            </div>
+
+            <div class="exp-meta">
+              <span class="exp-date">Release v1.0.0</span>
+              <span class="status-badge">Available on GitHub Releases</span>
+            </div>
+          </div>
+
+          <p class="card-desc" style="margin-bottom: 1.25rem;">
+            Built to feel like native Windows software: users download and install a single
+            <strong>MongoDB-Manager-Setup-x64.exe</strong> installer and launch the app from a Desktop or Start Menu
+            shortcut—with no Node.js, PHP, XAMPP, or external backend server required. It connects directly to local
+            MongoDB instances, VPS/company servers, or MongoDB Atlas.
+          </p>
+
+          <div class="btn-row" style="margin-bottom: 1.5rem;">
+            <a href="https://github.com/Fahim-rafi24/MongoDB_Manager/releases/latest/download/MongoDB-Manager-Setup-x64.exe"
+              target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+              Download Windows .exe (v1.0.0) ↓
+            </a>
+            <a href="https://github.com/Fahim-rafi24/MongoDB_Manager/releases" target="_blank" rel="noopener noreferrer"
+              class="btn btn-light">
+              GitHub Releases ↗
+            </a>
+            <a href="https://github.com/Fahim-rafi24/MongoDB_Manager" target="_blank" rel="noopener noreferrer"
+              class="btn btn-light">
+              Source Code on GitHub ↗
+            </a>
+          </div>
+
+          <div class="tech-grid">
+            <span class="tech-chip" data-icon="electron">Electron</span>
+            <span class="tech-chip" data-icon="react">React 19</span>
+            <span class="tech-chip" data-icon="ts">TypeScript</span>
+            <span class="tech-chip" data-icon="tailwind">Tailwind CSS</span>
+            <span class="tech-chip" data-icon="tanstack">TanStack Table</span>
+            <span class="tech-chip" data-icon="zod">Zod</span>
+            <span class="tech-chip" data-icon="mongodb">MongoDB Driver</span>
+            <span class="tech-chip" data-icon="nodejs">Node.js</span>
+            <span class="tech-chip" data-icon="windows">Windows NSIS (.exe)</span>
+            <span class="tech-chip" data-icon="testing">Vitest</span>
+          </div>
+        </article>
+
+        <!-- Application Screenshots -->
+        <section style="margin-bottom: 1.75rem;">
+          <div class="section-header-row" style="margin-bottom: 1.1rem;">
+            <div class="reveal reveal-left">
+              <!-- <span class="section-eyebrow">Live Application UI</span> -->
+              <!-- <h2 class="section-heading">Screenshots &amp; Installer</h2> -->
+              <h2 class="section-heading">Live Application UI</h2>
+
+            </div>
+            <span class="section-link-more reveal reveal-right" style="pointer-events: none;">Click any image to
+              zoom</span>
+          </div>
+
+          <div class="gallery-grid">
+            <button type="button" class="gallery-card reveal reveal-up" style="text-align: left;"
+              data-lightbox-src="MongoDB_Manager_Desktop/home_page.png"
+              data-lightbox-title="Collection Browser &amp; Data Grid"
+              data-lightbox-desc="Browse databases and collections, discover fields dynamically, apply multi-condition server-side filters, inline-edit scalars, and export JSON.">
+              <div class="gallery-thumb">
+                <img src="MongoDB_Manager_Desktop/home_page.png"
+                  alt="MongoDB Manager Desktop collection browser and data grid" loading="lazy" />
+                <span class="gallery-zoom-badge">Zoom ↗</span>
+              </div>
+              <div class="gallery-caption">
+                <h3>Collection Browser &amp; Data Grid</h3>
+                <p>Dynamic field discovery, server-side filtering &amp; pagination, inline scalar editing, and JSON
+                  export.</p>
+              </div>
+            </button>
+
+            <button type="button" class="gallery-card reveal reveal-up delay-1" style="text-align: left;"
+              data-lightbox-src="MongoDB_Manager_Desktop/connection_page.png"
+              data-lightbox-title="Encrypted Connection Manager"
+              data-lightbox-desc="Connect to local MongoDB, VPS/company servers, or MongoDB Atlas with Windows OS DPAPI credential encryption, Read-Only mode, and Production warnings.">
+              <div class="gallery-thumb">
+                <img src="MongoDB_Manager_Desktop/connection_page.png"
+                  alt="MongoDB Manager Desktop connection manager screen" loading="lazy" />
+                <span class="gallery-zoom-badge">Zoom ↗</span>
+              </div>
+              <div class="gallery-caption">
+                <h3>Encrypted Connection Manager</h3>
+                <p>OS-encrypted saved profiles (DPAPI), connection testing, Read-Only mode, and Production safeguards.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" class="gallery-card reveal reveal-up delay-2" style="text-align: left;"
+              data-lightbox-src="MongoDB_Manager_Desktop/download.png"
+              data-lightbox-title="Windows NSIS Installer (v1.0.0)"
+              data-lightbox-desc="Standalone MongoDB-Manager-Setup-x64.exe wizard for Windows 10/11 — no Node.js, XAMPP, or external backend required.">
+              <div class="gallery-thumb">
+                <img src="MongoDB_Manager_Desktop/download.png" alt="MongoDB Manager Desktop Windows NSIS setup wizard"
+                  loading="lazy" />
+                <span class="gallery-zoom-badge">Zoom ↗</span>
+              </div>
+              <div class="gallery-caption">
+                <h3>Windows NSIS Installer (.exe)</h3>
+                <p>One-click Windows setup wizard bundling Electron, React UI, and the official MongoDB driver.</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Features & Architecture Grid -->
+        <div class="cards-grid-2" style="margin-bottom: 1.75rem;">
+          <article class="card reveal reveal-left">
+            <span class="card-eyebrow">Core Capabilities</span>
+            <h2 class="card-title">Key Features</h2>
+            <ul class="exp-list" style="margin-top: 1rem; margin-bottom: 0;">
+              <li>
+                <strong>OS-Encrypted Connection Profiles:</strong> Saves connection URIs securely using Windows OS
+                Credential Storage (DPAPI), with Read-Only connection mode and Production profile warnings.
+              </li>
+              <li>
+                <strong>Database &amp; Collection Browser:</strong> Sidebar navigation across accessible databases and
+                collections with pinned favourites.
+              </li>
+              <li>
+                <strong>Dynamic Field Discovery:</strong> Automatically samples up to 1,000 documents to build table
+                columns, with manual Rescan and Full Scan options.
+              </li>
+              <li>
+                <strong>Accurate Data Representation:</strong> Distinct visual display for missing fields
+                (<code>—</code>), explicit <code>null</code>, <code>0</code>, <code>false</code>, and empty strings
+                (<code>""</code>).
+              </li>
+              <li>
+                <strong>Server-Side Querying:</strong> Server-side filtering, sorting, and pagination
+                (<code>25 / 50 / 100 / 200</code> rows per page) powered by TanStack Table &amp; TanStack Virtual.
+              </li>
+              <li>
+                <strong>Safe Document Editing &amp; Export:</strong> Inline scalar editing (<code>$set</code> /
+                <code>$unset</code>), Form + Extended JSON modal editor, JSON viewer drawer, and JSON export.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card reveal reveal-right delay-1">
+            <span class="card-eyebrow">Engineering &amp; Security</span>
+            <h2 class="card-title">Architecture Breakdown</h2>
+            <ul class="exp-list" style="margin-top: 1rem; margin-bottom: 0;">
+              <li>
+                <strong>Electron Main &amp; Preload Isolation:</strong> Dedicated main-process services for connection
+                management, database browsing, document CRUD, and field cataloging, exposed via a typed preload bridge.
+              </li>
+              <li>
+                <strong>Strict IPC Validation:</strong> Every IPC request and application setting is validated with
+                <strong>Zod</strong> schemas before reaching database services.
+              </li>
+              <li>
+                <strong>BSON &amp; Credential Safety:</strong> Custom Extended JSON / BSON serialization
+                (<code>bson-serializer.ts</code>) and URI credential redaction (<code>redact.ts</code>) so secrets are
+                never leaked in logs or UI state.
+              </li>
+              <li>
+                <strong>Automated Testing:</strong> Unit test suite using <strong>Vitest</strong> covering BSON
+                serialization, schema validation, and URI redaction.
+              </li>
+              <li>
+                <strong>Single-File Windows Distribution:</strong> Packaged with <strong>electron-builder</strong> into
+                an NSIS installer (<code>MongoDB-Manager-Setup-x64.exe</code>) bundling the Electron runtime, React UI,
+                and official MongoDB driver.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="btn-row reveal reveal-up">
+          <a href="projects.html" class="btn btn-light">← Back to All Projects</a>
+          <a href="contact.html" class="btn btn-dark">Contact Me →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Fahim Rafi. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"
+    aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h3 class="lightbox-title" id="lightboxTitle">Screenshot Preview</h3>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Screenshot preview" />
+      </div>
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
